@@ -1,0 +1,1179 @@
+{
+  "meta": {
+    "title": "Grade 5C",
+    "subtitle": "A study hub for every subject. More subjects can be added later.",
+    "audience": "Arabic UI addresses the pupil in the feminine (اختاري، أحسنتِ، انقري، ابدئي).",
+    "parent": "Dad (بابا). Family uses iMessage / Apple Messages, not WhatsApp. Time zone is Asia/Dubai, labeled توقيت الإمارات.",
+    "source": "Exported 2026-12-04 from the Grok Bot Canvas 'Grade 5C' (canvas id 61ea1dc7-bc56-49c7-bb7b-fd487cd398d2). All lesson text below is verbatim from that source.",
+    "storage_keys": {
+      "vocab_final": "tuter-grade5-hafeet-final-v1",
+      "hamza_final": "tuter-grade5-hamza-final-v1",
+      "khabar_final": "tuter-grade5-khabar-final-v1"
+    },
+    "ui_language_notes": [
+      "Displayed numbers use Eastern Arabic numerals: ٠١٢٣٤٥٦٧٨٩ (function arNum).",
+      "Practice and flashcard 'I know it' progress is session-only (lost on refresh).",
+      "Only final-test results are persisted in localStorage, per device and browser (and separately for a home-screen web app).",
+      "No sign-in, no analytics, no data collection.",
+      "Do not invent new meanings or example sentences for the vocabulary list."
+    ],
+    "templates_note": "Each lesson has a 'template' (vocab | hamza | khabar) telling index.html which activity screens and final-test builder to use. A new lesson of an existing kind is a data-only change."
+  },
+  "ui_strings": {
+    "subject_hub": {
+      "title": "Grade 5C",
+      "subtitle": "A study hub for every subject. More subjects can be added later."
+    },
+    "vocab_tabs": [
+      {
+        "id": "story",
+        "label": "القصّة"
+      },
+      {
+        "id": "cards",
+        "label": "البطاقات"
+      },
+      {
+        "id": "quiz",
+        "label": "الاختبار"
+      },
+      {
+        "id": "blank",
+        "label": "أكمل الجملة"
+      },
+      {
+        "id": "final",
+        "label": "الاختبار النهائي"
+      }
+    ],
+    "lesson_subtabs": [
+      {
+        "id": "learn",
+        "label": "الدرس والتمرين"
+      },
+      {
+        "id": "final",
+        "label": "الاختبار النهائي"
+      }
+    ],
+    "group_picker": {
+      "groups": [
+        {
+          "id": "1-5",
+          "label": "الكلمات ١–٥",
+          "word_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "6-10",
+          "label": "الكلمات ٦–١٠",
+          "word_ids": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "11-15",
+          "label": "الكلمات ١١–١٥",
+          "word_ids": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "id": "all",
+          "label": "كل الكلمات",
+          "word_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "hint": "اختاري مجموعة صغيرة، أو تدرّبي على الكلمات كلّها."
+    },
+    "encouragement_correct": [
+      "أحسنتِ!",
+      "ممتازة!",
+      "رائع جدّاً!",
+      "أحسنتِ يا بطلة!",
+      "نعم، هذا صحيح!"
+    ],
+    "encouragement_wrong": [
+      "ليس هذا، لا بأس. انظري إلى الإجابة الصحيحة.",
+      "اقتربتِ! تعلّمي الكلمة الصحيحة ثم تابعي.",
+      "حاولي تذكّر المعنى، ستنجحين في المرّة القادمة."
+    ],
+    "practice_end_messages": {
+      "perfect": "ممتاز يا بطلة! حفظتِ كل الكلمات.",
+      "good": "تقدّم رائع! عودي إلى الكلمات التي أخطأتِ فيها لتثبّتيها.",
+      "retry": "لا بأس، الحفظ يحتاج إلى تكرار. حاولي مرة أخرى!"
+    },
+    "final_grades": [
+      {
+        "min_ratio": 1,
+        "stars": 3,
+        "title": "ممتاز — العلامة الكاملة",
+        "message": "أحسنتِ يا بطلة! أجبتِ عن كل الأسئلة إجابة صحيحة."
+      },
+      {
+        "min_ratio": 0.85,
+        "stars": 3,
+        "title": "ممتاز",
+        "message": "نتيجة رائعة. بقي القليل للمراجعة."
+      },
+      {
+        "min_ratio": 0.7,
+        "stars": 2,
+        "title": "جيد جدّاً",
+        "message": "مستوى قوي. راجعي الأسئلة التي أخطأتِ فيها."
+      },
+      {
+        "min_ratio": 0.5,
+        "stars": 1,
+        "title": "جيد",
+        "message": "بداية طيبة، ويحتاج الأمر إلى مزيد من التكرار."
+      },
+      {
+        "min_ratio": 0,
+        "stars": 0,
+        "title": "يحتاج إلى مراجعة",
+        "message": "لا بأس. عودي إلى الدرس والتمرين ثم أعيدي المحاولة لاحقاً."
+      }
+    ],
+    "practice_stars_by_ratio": [
+      {
+        "min_ratio": 1,
+        "stars": 3
+      },
+      {
+        "min_ratio": 0.8,
+        "stars": 2
+      },
+      {
+        "min_ratio": 0.6,
+        "stars": 1
+      },
+      {
+        "min_ratio": 0,
+        "stars": 0
+      }
+    ],
+    "known_stars_thresholds": [
+      {
+        "min_known": 15,
+        "stars": 3
+      },
+      {
+        "min_known": 10,
+        "stars": 2
+      },
+      {
+        "min_known": 5,
+        "stars": 1
+      },
+      {
+        "min_known": 0,
+        "stars": 0
+      }
+    ],
+    "common": {
+      "prev": "السابق",
+      "next": "التالي",
+      "i_know_it": "أعرفها",
+      "still_learning": "ما زلت أتعلّمها",
+      "shuffle_cards": "خلط البطاقات",
+      "start_quiz": "ابدئي الاختبار",
+      "start_blank": "ابدئي أكمل الجملة",
+      "next_question": "السؤال التالي",
+      "show_result": "عرض النتيجة",
+      "replay_missed": "أعيدي الكلمات التي أخطأتِ فيها",
+      "play_again": "العبي من جديد",
+      "change_settings": "تغيير الإعدادات",
+      "exercise_done": "انتهى التمرين!",
+      "your_score": "نتيجتك: {score} من {total}",
+      "question_n_of_m": "السؤال {n} من {m}",
+      "send_to_dad": "أرسلي النتيجة لبابا",
+      "copy_result": "انسخ النتيجة",
+      "share": "مشاركة",
+      "parent_reset": "للولي: اضغط مع الاستمرار ثلاث ثوانٍ لإعادة فتح الاختبار",
+      "final_result_title": "نتيجة الاختبار النهائي",
+      "question_detail_heading": "تفصيل الأسئلة",
+      "start_final": "ابدئي الاختبار النهائي",
+      "confirm_next": "تأكيد والانتقال للتالي",
+      "finish_final": "إنهاء الاختبار وعرض النتيجة",
+      "learn_tab": "الدرس والتمرين",
+      "final_tab": "الاختبار النهائي",
+      "final_complete_badge": "الاختبار النهائي مكتمل",
+      "known_words_label": "كلمات أعرفها: {n} من ١٥"
+    },
+    "final_shared_intro": "محاولة واحدة فقط، بلا تلميح أثناء الحل، ولا رجوع لتغيير إجابة سبقت. بعد الإنهاء تظهر النتيجة للولي وتُقفَل المحاولة.",
+    "final_leave_warning": "إذا أُغلقت الصفحة بعد البدء وقبل النهاية، يُحتسب الاختبار غير مكتمل ولا يمكن إعادته إلا بإعادة التعيين من الولي.",
+    "final_storage_fail": "تعذّر الحفظ في هذا المتصفّح، وقد تختفي النتيجة عند إغلاق الصفحة.",
+    "final_incomplete_banner": "الاختبار غير مكتمل: أُغلق قبل الإجابة عن كل الأسئلة. احتُسبت الأسئلة بلا إجابة ضمن النتيجة.",
+    "vocab_footer": "تدريب البطاقات والاختبارات العادية يبقى ما دامت الصفحة مفتوحة. نتيجة الاختبار النهائي تُحفظ في هذا المتصفّح على هذا الجهاز فقط.",
+    "lesson_footer": "تمرين الدرس يمكن إعادته. نتيجة الاختبار النهائي تُحفظ في هذا المتصفّح على هذا الجهاز فقط.",
+    "send_help": "على الآيفون والآيباد يفتح هذا الزر تطبيق الرسائل والنص جاهز، ثم اختاري بابا وأرسلي. إذا لم يفتح، استخدمي المشاركة واختاري الرسائل، أو انسخي النتيجة وأرسليها يدويًا.",
+    "copy_ok": "تم نسخ النتيجة. يمكنك لصقها في الرسائل.",
+    "copy_fail": "تعذّر النسخ. انسخي النص يدوياً من الأسفل.",
+    "share_ok": "تم فتح المشاركة. اختاري الرسائل لإرسالها لبابا.",
+    "share_fail": "تعذّرت المشاركة من هذه الصفحة. انسخي النتيجة أو افتحي الرسائل.",
+    "kind_labels": {
+      "wordToMeaning": "الكلمة → المعنى",
+      "meaningToWord": "المعنى → الكلمة",
+      "blank": "أكمل الجملة",
+      "spelling": "اختاري الكتابة الصحيحة",
+      "taaleel": "التعليل",
+      "khabar-type": "نوع الخبر",
+      "khabar-words": "ما الخبر؟"
+    },
+    "extra": {
+      "choose_direction": "اختاري نوع السؤال",
+      "next_sentence": "الجملة التالية",
+      "saving": "جارٍ حفظ النتيجة…",
+      "word_label": "الكلمة: {word}",
+      "type_label": "النوع: {label}",
+      "khabar_label": "الخبر: {khabar}",
+      "reason_label": "التعليل: {reason}",
+      "answer_label": "الإجابة: {answer}"
+    }
+  },
+  "subjects": [
+    {
+      "id": "arabic",
+      "label": "اللغة العربية",
+      "dir": "rtl",
+      "lang": "ar",
+      "lessons": [
+        {
+          "id": "vocab",
+          "label": "المفردات",
+          "storage_key_final": "tuter-grade5-hafeet-final-v1",
+          "activities": {
+            "story": {
+              "id": "story",
+              "label": "القصّة",
+              "instructions": "اقرئي القصّة بصوتٍ عالٍ، ثم انقري كل كلمة ملوّنة لتري معناها.",
+              "plain_text": "صعدنا جبل حفيت ذا التضاريس العالية، ووقفنا على مشارفه فرأينا شموخه. هناك احتضن الجدّ أحفاده، ووقف الأولاد مشرئبين ينظرون إلى المارّة، وتجلّت مدينة العين أمامهم، فلم تحرف أعينهم عنها. ثم يمّم الجدّ وجهه نحو البيت، يمشي بوقار، وفي جعبته حكايات كثيرة، لكنه كتوم لا يقول أسراره. علّمنا أن الناس لهم أمزجة وأهواء مختلفة، وأن المجتهد يعمل دون كلل.",
+              "bits": [
+                {
+                  "text": "صعدنا جبل حفيت ذا "
+                },
+                {
+                  "text": "التضاريس",
+                  "word_id": 1
+                },
+                {
+                  "text": " العالية، ووقفنا على "
+                },
+                {
+                  "text": "مشارفه",
+                  "word_id": 2
+                },
+                {
+                  "text": " فرأينا "
+                },
+                {
+                  "text": "شموخه",
+                  "word_id": 13
+                },
+                {
+                  "text": ". هناك "
+                },
+                {
+                  "text": "احتضن",
+                  "word_id": 3
+                },
+                {
+                  "text": " الجدّ أحفاده، ووقف الأولاد "
+                },
+                {
+                  "text": "مشرئبين",
+                  "word_id": 4
+                },
+                {
+                  "text": " ينظرون إلى "
+                },
+                {
+                  "text": "المارّة",
+                  "word_id": 14
+                },
+                {
+                  "text": "، و"
+                },
+                {
+                  "text": "تجلّت",
+                  "word_id": 5
+                },
+                {
+                  "text": " مدينة العين أمامهم، فلم "
+                },
+                {
+                  "text": "تحرف",
+                  "word_id": 6
+                },
+                {
+                  "text": " أعينهم عنها. ثم "
+                },
+                {
+                  "text": "يمّم",
+                  "word_id": 7
+                },
+                {
+                  "text": " الجدّ وجهه نحو البيت، يمشي ب"
+                },
+                {
+                  "text": "وقار",
+                  "word_id": 9
+                },
+                {
+                  "text": "، وفي "
+                },
+                {
+                  "text": "جعبته",
+                  "word_id": 8
+                },
+                {
+                  "text": " حكايات كثيرة، لكنه "
+                },
+                {
+                  "text": "كتوم",
+                  "word_id": 10
+                },
+                {
+                  "text": " لا يقول أسراره. علّمنا أن الناس لهم "
+                },
+                {
+                  "text": "أمزجة",
+                  "word_id": 11
+                },
+                {
+                  "text": " و"
+                },
+                {
+                  "text": "أهواء",
+                  "word_id": 12
+                },
+                {
+                  "text": " مختلفة، وأن المجتهد يعمل دون "
+                },
+                {
+                  "text": "كلل",
+                  "word_id": 15
+                },
+                {
+                  "text": "."
+                }
+              ],
+              "behaviour": "Tappable highlighted story words open a card with the dictionary word, meaning, and example sentence (target word highlighted). Tapping the same word again closes the card. Progress is not saved."
+            },
+            "cards": {
+              "id": "cards",
+              "label": "البطاقات",
+              "front_hint": "انقري على البطاقة لرؤية المعنى والجملة",
+              "behaviour": "Flip cards. Default group is words 1–5. Front shows the word; flip (tap or Enter/Space) shows the word again smaller, then the meaning, then the example with the target highlighted. Previous / Next un-flips the card. Shuffle randomizes the current group and returns to the first card. 'أعرفها' / 'ما زلت أتعلّمها' toggle is per word, session-only, with a progress bar and 'البطاقة ن من م · أعرفها س / م'."
+            },
+            "quiz": {
+              "id": "quiz",
+              "label": "الاختبار",
+              "prompt_word_to_meaning": "ما معنى هذه الكلمة؟",
+              "prompt_meaning_to_word": "ما الكلمة المناسبة لهذا المعنى؟",
+              "kind_labels": {
+                "wordToMeaning": "الكلمة → المعنى",
+                "meaningToWord": "المعنى → الكلمة"
+              },
+              "behaviour": "Repeatable practice. Choose a word group (default: all) and a direction (word→meaning or meaning→word). Each question has 4 options: the correct answer plus 3 random distractors from the other words, shuffled. Instant feedback: correct option turns green, wrong choice red, encouraging message, and the correct answer if she missed. No going back. Score and stars during and at the end. End actions: replay missed words only, play again with the same settings, or change settings. Practice results are not saved."
+            },
+            "blank": {
+              "id": "blank",
+              "label": "أكمل الجملة",
+              "instructions": "ستظهر جملة فيها فراغ. اختاري الكلمة التي تكمّلها من أربعة خيارات.",
+              "behaviour": "Same as the practice quiz, but the prompt is the example sentence with the target form blanked (shown as …… until she picks). Options are the target forms (e.g. يشرئبون, جعبتي, كللٍ), not always the dictionary headword. 4 options, instant feedback, replay missed, not saved."
+            },
+            "final": {
+              "id": "final",
+              "label": "الاختبار النهائي",
+              "intro": "خمسة عشر سؤالاً من الأنواع كلّها، بترتيب عشوائي. محاولة واحدة فقط، بلا تلميح أثناء الحل، ولا رجوع لتغيير إجابة سبقت. بعد الإنهاء تظهر النتيجة للولي وتُقفَل المحاولة.",
+              "question_count": 15,
+              "mix": {
+                "wordToMeaning": 5,
+                "meaningToWord": 5,
+                "blank": 5,
+                "note": "The 15 words are shuffled; the 15 kind slots (5 of each) are shuffled independently, then paired one-to-one. Each word appears exactly once."
+              },
+              "options_count": 4,
+              "behaviour": "One attempt. No instant feedback, no going back. She selects an option then taps confirm to advance. Leaving or reloading mid-test locks the attempt as incomplete; unanswered questions score as wrong. Result screen shows score out of 15, percentage, stars and grade title, Dubai timestamp labeled توقيت الإمارات, every question with her answer vs the correct one (misses highlighted), send-to-Dad / share / copy, and the hidden parent reset."
+            },
+            "words": [
+              {
+                "id": 1,
+                "word": "التضاريس",
+                "meaning": "ما على سطح الأرض من مرتفعات (ومفردها التضرس)",
+                "example": "جبل حفيت كثير التضاريس.",
+                "target": "التضاريس"
+              },
+              {
+                "id": 2,
+                "word": "مشارف",
+                "meaning": "أعالي الأرض",
+                "example": "أصبحنا الآن على مشارف مدينة العين.",
+                "target": "مشارف"
+              },
+              {
+                "id": 3,
+                "word": "احتضن",
+                "meaning": "ضمّه إلى صدره، أو عانقه",
+                "example": "احتضن الجدُّ أحفاده.",
+                "target": "احتضن"
+              },
+              {
+                "id": 4,
+                "word": "مشرئبًّا",
+                "meaning": "الذي يمدّ عنقه متطلّعًا",
+                "example": "صار الأولادُ يشرئبون من النافذة.",
+                "target": "يشرئبون"
+              },
+              {
+                "id": 5,
+                "word": "تتجلّى",
+                "meaning": "تتكشّفُ واضحة",
+                "example": "تتجلّى عظمة الإماراتِ في اتّحادها.",
+                "target": "تتجلّى"
+              },
+              {
+                "id": 6,
+                "word": "تحرف العين",
+                "meaning": "تصرفها وتبعدها عن النظر",
+                "example": "لم تحرف الأم عينها عن طفلها الصغير.",
+                "target": "تحرف"
+              },
+              {
+                "id": 7,
+                "word": "يمَّمَ",
+                "meaning": "قصدَ واتجه",
+                "example": "يممت صوب الحديقة لألعب مع الأصحاب.",
+                "target": "يممت"
+              },
+              {
+                "id": 8,
+                "word": "جعبة",
+                "meaning": "الكِنانة = علبة السِّهام",
+                "example": "في جعبتي كثيرٌ من الأخبار. (تعبيرٌ مجازي)",
+                "target": "جعبتي"
+              },
+              {
+                "id": 9,
+                "word": "الوقار",
+                "meaning": "العظمة/ الرَّزانة",
+                "example": "أبي رجلٌ يتحلّى بالهيبة والوقار.",
+                "target": "الوقار"
+              },
+              {
+                "id": 10,
+                "word": "كتوم",
+                "meaning": "الذي يحفظ الأسرار",
+                "example": "أحمد إنسان كتومٌ يحفظ الأسرار.",
+                "target": "كتومٌ"
+              },
+              {
+                "id": 11,
+                "word": "أمزجة",
+                "meaning": "طبائع وأحوال النفس (ومفردها مزاج)",
+                "example": "تتنوع أمزجة الإنسان بحسب ظروفه.",
+                "target": "أمزجة"
+              },
+              {
+                "id": 12,
+                "word": "أهواء",
+                "meaning": "ميول وشهوات (ومفردها هوى)",
+                "example": "الإنسان الصالح لا يتّبع أهواء نفسه.",
+                "target": "أهواء"
+              },
+              {
+                "id": 13,
+                "word": "شموخ",
+                "meaning": "عزة وارتفاع",
+                "example": "يعجبني شموخ جبل حفيت.",
+                "target": "شموخ"
+              },
+              {
+                "id": 14,
+                "word": "المارّة",
+                "meaning": "السّائرونَ، العابرونَ (ومفردها المارّ)",
+                "example": "كان المارّةُ ينظرون إليه بدهشةٍ وإعجاب.",
+                "target": "المارّةُ"
+              },
+              {
+                "id": 15,
+                "word": "كلل",
+                "meaning": "إعياء وتعب",
+                "example": "المجدُّ يقوم بواجباته دون كللٍ أو ملل.",
+                "target": "كللٍ"
+              }
+            ]
+          },
+          "template": "vocab",
+          "subtitle": "خمس عشرة كلمة من درس جبل حفيت — اقرئي والعبي لتحفظيها"
+        },
+        {
+          "id": "hamza",
+          "label": "الهمزة المتوسّطة",
+          "storage_key_final": "tuter-grade5-hamza-final-v1",
+          "activities": {
+            "learn": {
+              "id": "learn",
+              "label": "الدرس والتمرين",
+              "sections": [
+                {
+                  "title": "ما هي؟",
+                  "body": "هي همزة تأتي بين حرفين في الكلمة، مثل: يَأْتي، سُؤَال، رائِد، يتَساءَل."
+                },
+                {
+                  "title": "أربعة كراسي",
+                  "body": "الهمزة تجلس على كرسي يناسبها: على الألف (فَأْر)، أو على الواو (رُؤْية)، أو على الياء/النبرة (بِئْر)، أو وحدها على السطر (براءَة)."
+                },
+                {
+                  "title": "مسابقة القوّة",
+                  "body": "تنظر إلى حركة الهمزة وحركة الحرف الذي قبلها. الأقوى هي التي تختار الكرسي.",
+                  "ladder": [
+                    {
+                      "rank": "١",
+                      "vowel": "الكسرة  ـِ",
+                      "note": "أقوى الحركات → كرسي الياء ئ"
+                    },
+                    {
+                      "rank": "٢",
+                      "vowel": "الضمة  ـُ",
+                      "note": "→ كرسي الواو ؤ"
+                    },
+                    {
+                      "rank": "٣",
+                      "vowel": "الفتحة  ـَ",
+                      "note": "→ كرسي الألف أ"
+                    },
+                    {
+                      "rank": "٤",
+                      "vowel": "السكون  ـْ",
+                      "note": "أضعفها — لا تختار الكرسي وحدها"
+                    }
+                  ]
+                },
+                {
+                  "title": "مثال مشروح",
+                  "examples": [
+                    "مسْأَلة: الهمزة مفتوحة، وما قبلها ساكن. الفتحة أقوى من السكون → أ.",
+                    "فُؤَاد: الهمزة مفتوحة، وما قبلها مضموم. الضمة أقوى من الفتحة → ؤ.",
+                    "يَأْتي: لأنّ الهمزة ساكنة وما قبلها حركته الفتحة → أ. هذا هو التعليل: أن تذكري السبب."
+                  ]
+                },
+                {
+                  "title": "الاستثناء: على السطر",
+                  "intro": "في ثلاث حالات تكتب الهمزة المتوسّطة مفردة على السطر، ولا نستخدم مسابقة القوّة وحدها.",
+                  "cases": [
+                    "١) مفتوحة وقبلها ألف ساكنة: قراءَة، تساءَل، عباءَة، براءَة.",
+                    "٢) مفتوحة وقبلها واو ساكنة: مروءَة، توءَم، نبوءَة.",
+                    "٣) مضمومة وقبلها واو ساكنة: ضوءُه، لجوءُها."
+                  ]
+                },
+                {
+                  "title": "أمثلة من الدرس",
+                  "body": "انقري أي كلمة لتري التعليل.",
+                  "note": "Every item in hamza_items is shown as a tappable word chip. Opening one shows: the word, 'حركة الهمزة: {hamza} · ما قبلها: {prev} · {seat_label}', and 'التعليل: {reason}'."
+                }
+              ],
+              "seat_labels": {
+                "alif": "على الألف  أ",
+                "waw": "على الواو  ؤ",
+                "yaa": "على الياء  ئ",
+                "line": "وحدها على السطر  ء"
+              },
+              "seat_chars": {
+                "alif": "أ",
+                "waw": "ؤ",
+                "yaa": "ئ",
+                "line": "ء"
+              }
+            },
+            "practice": {
+              "start_label": "ابدئي التمرين",
+              "question_prompt": "أين تجلس الهمزة في هذه الكلمة؟",
+              "shows_vowels": "حركة الهمزة: {hamza} · حركة ما قبلها: {prev}",
+              "done_title": "انتهى تمرين الهمزة!",
+              "perfect": "ممتازة! عرفتِ كراسي الهمزة.",
+              "ok": "رائع. عودي إلى القاعدة أو أعيدي التمرين.",
+              "replay": "أعيدي التمرين",
+              "back_to_lesson": "رجوع إلى الدرس",
+              "wrong_feedback": "ليس هذا الكرسي، لا بأس.",
+              "behaviour": "Repeatable. Build a 10-item round that includes at least one example of each seat (alif, waw, yaa, line) when possible, then fill from a shuffle of the rest. The word is shown with the hamza hidden as ؟ until she answers. She picks one of the four seats. Instant feedback highlights the correct seat, and after answering shows the reason (التعليل). Then next question. Score and stars at the end. Not saved."
+            },
+            "final": {
+              "id": "final",
+              "label": "الاختبار النهائي",
+              "intro": "اثنا عشر سؤالاً: كتابة صحيحة وتعليل، بترتيب عشوائي. محاولة واحدة فقط، بلا تلميح أثناء الحل، ولا رجوع لتغيير إجابة سبقت. بعد الإنهاء تظهر النتيجة للولي وتُقفَل المحاولة.",
+              "question_count": 12,
+              "mix": {
+                "spelling": 6,
+                "taaleel": 6,
+                "note": "Spelling: try to include one item from each seat first, then fill to 6 from the rest. Prompt is '{before}…{after}' as a fill-in-the-blank; options are the correct word plus up to 3 wrong forms made by swapping the hamza seat character (أ/ؤ/ئ/ء) while keeping any harakat on the hamza. Taaleel: pick 6 items with distinct reason texts when possible. Prompt: 'لماذا كُتبت الهمزة في «{word}» بهذا الشكل؟' with subprompt 'اختاري التعليل الصحيح'. Distractors are other items' reason texts. Shuffle the 12 questions together. Same one-attempt lock behaviour as the vocabulary final."
+              }
+            },
+            "hamza_items": [
+              {
+                "id": "masala",
+                "before": "مسْ",
+                "after": "لة",
+                "word": "مسْأَلة",
+                "hamza": "فتحة",
+                "prev": "سكون",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها ساكن، والفتحة أقوى من السكون، فتكتب على الألف."
+              },
+              {
+                "id": "fuad",
+                "before": "فُ",
+                "after": "اد",
+                "word": "فُؤَاد",
+                "hamza": "فتحة",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة، فتكتب على الواو."
+              },
+              {
+                "id": "yati",
+                "before": "يَ",
+                "after": "تي",
+                "word": "يَأْتي",
+                "hamza": "سكون",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها حركته الفتحة."
+              },
+              {
+                "id": "yujal",
+                "before": "يُ",
+                "after": "جّل",
+                "word": "يُؤَجّل",
+                "hamza": "فتحة",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة، فتكتب على الواو."
+              },
+              {
+                "id": "ruya",
+                "before": "رُ",
+                "after": "ية",
+                "word": "رُؤْية",
+                "hamza": "سكون",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "muathir",
+                "before": "مُ",
+                "after": "ثّر",
+                "word": "مُؤَثّر",
+                "hamza": "فتحة",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة، فتكتب على الواو."
+              },
+              {
+                "id": "raa",
+                "before": "رَ",
+                "after": "ى",
+                "word": "رَأَى",
+                "hamza": "فتحة",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مفتوح، فتكتب على الألف."
+              },
+              {
+                "id": "yatalam",
+                "before": "يتَ",
+                "after": "لّم",
+                "word": "يتَأَلّم",
+                "hamza": "فتحة",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مفتوح، فتكتب على الألف."
+              },
+              {
+                "id": "masur",
+                "before": "مَ",
+                "after": "سور",
+                "word": "مَأْسور",
+                "hamza": "سكون",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها حركته الفتحة، فتكتب على الألف."
+              },
+              {
+                "id": "mumin",
+                "before": "مُ",
+                "after": "من",
+                "word": "مُؤْمن",
+                "hamza": "سكون",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "masul",
+                "before": "مسْ",
+                "after": "ول",
+                "word": "مسْؤُول",
+                "hamza": "ضمة",
+                "prev": "سكون",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مضمومة وما قبلها ساكن، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "yasal",
+                "before": "يَسْ",
+                "after": "ل",
+                "word": "يَسْأَل",
+                "hamza": "فتحة",
+                "prev": "سكون",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها ساكن، والفتحة أقوى من السكون، فتكتب على الألف."
+              },
+              {
+                "id": "mashum",
+                "before": "مشْ",
+                "after": "وم",
+                "word": "مشْؤُوم",
+                "hamza": "ضمة",
+                "prev": "سكون",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مضمومة وما قبلها ساكن، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "yatamal",
+                "before": "يتَ",
+                "after": "مّل",
+                "word": "يتَأَمّل",
+                "hamza": "فتحة",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مفتوح، فتكتب على الألف."
+              },
+              {
+                "id": "yaba",
+                "before": "يَ",
+                "after": "بى",
+                "word": "يَأْبى",
+                "hamza": "سكون",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها حركته الفتحة."
+              },
+              {
+                "id": "taathar",
+                "before": "تَ",
+                "after": "ثّر",
+                "word": "تَأَثّر",
+                "hamza": "فتحة",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مفتوح، فتكتب على الألف."
+              },
+              {
+                "id": "musif",
+                "before": "مُ",
+                "after": "سف",
+                "word": "مُؤْسف",
+                "hamza": "سكون",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "muassasa",
+                "before": "المُ",
+                "after": "سّسة",
+                "word": "المُؤَسّسة",
+                "hamza": "فتحة",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة، فتكتب على الواو."
+              },
+              {
+                "id": "bus",
+                "before": "بُ",
+                "after": "س",
+                "word": "بُؤْس",
+                "hamza": "سكون",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "tafaul",
+                "before": "تفا",
+                "after": "ل",
+                "word": "تفاؤُل",
+                "hamza": "ضمة",
+                "prev": "سكون (ألف ساكنة)",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مضمومة وما قبلها ألف ساكنة، والضمة أقوى من السكون، فتكتب على الواو."
+              },
+              {
+                "id": "fas",
+                "before": "فَ",
+                "after": "س",
+                "word": "فَأْس",
+                "hamza": "سكون",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها حركته الفتحة."
+              },
+              {
+                "id": "saal",
+                "before": "سَ",
+                "after": "ل",
+                "word": "سَأَل",
+                "hamza": "فتحة",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مفتوح، فتكتب على الألف."
+              },
+              {
+                "id": "far",
+                "before": "فَ",
+                "after": "ر",
+                "word": "فَأْر",
+                "hamza": "سكون",
+                "prev": "فتحة",
+                "seat": "alif",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها حركته الفتحة، فتكتب على الألف."
+              },
+              {
+                "id": "sual",
+                "before": "سُ",
+                "after": "ال",
+                "word": "سُؤَال",
+                "hamza": "فتحة",
+                "prev": "ضمة",
+                "seat": "waw",
+                "reason": "لأنّ الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة، فتكتب على الواو."
+              },
+              {
+                "id": "bir",
+                "before": "بِ",
+                "after": "ر",
+                "word": "بِئْر",
+                "hamza": "سكون",
+                "prev": "كسرة",
+                "seat": "yaa",
+                "reason": "لأنّ الهمزة ساكنة وما قبلها مكسور، والكسرة أقوى الحركات، فتكتب على الياء."
+              },
+              {
+                "id": "raid",
+                "before": "را",
+                "after": "د",
+                "word": "رائِد",
+                "hamza": "كسرة",
+                "prev": "سكون (ألف ساكنة)",
+                "seat": "yaa",
+                "reason": "لأنّ الهمزة مكسورة وما قبلها ألف ساكنة، والكسرة أقوى الحركات، فتكتب على الياء."
+              },
+              {
+                "id": "qiraa",
+                "before": "قرا",
+                "after": "ة",
+                "word": "قراءَة",
+                "hamza": "فتحة",
+                "prev": "سكون (ألف ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها ألف ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "tasaal",
+                "before": "تسا",
+                "after": "ل",
+                "word": "تساءَل",
+                "hamza": "فتحة",
+                "prev": "سكون (ألف ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها ألف ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "abaa",
+                "before": "عبا",
+                "after": "ة",
+                "word": "عباءَة",
+                "hamza": "فتحة",
+                "prev": "سكون (ألف ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها ألف ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "baraa",
+                "before": "برا",
+                "after": "ة",
+                "word": "براءَة",
+                "hamza": "فتحة",
+                "prev": "سكون (ألف ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها ألف ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "muruu",
+                "before": "مرو",
+                "after": "ة",
+                "word": "مروءَة",
+                "hamza": "فتحة",
+                "prev": "سكون (واو ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها واو ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "tawam",
+                "before": "تو",
+                "after": "م",
+                "word": "توءَم",
+                "hamza": "فتحة",
+                "prev": "سكون (واو ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها واو ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "nubuu",
+                "before": "نبو",
+                "after": "ة",
+                "word": "نبوءَة",
+                "hamza": "فتحة",
+                "prev": "سكون (واو ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مفتوحة وقبلها واو ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "dauhu",
+                "before": "ضو",
+                "after": "ه",
+                "word": "ضوءُه",
+                "hamza": "ضمة",
+                "prev": "سكون (واو ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مضمومة وقبلها واو ساكنة، فتكتب مفردة على السطر."
+              },
+              {
+                "id": "lujuha",
+                "before": "لجو",
+                "after": "ها",
+                "word": "لجوءُها",
+                "hamza": "ضمة",
+                "prev": "سكون (واو ساكنة)",
+                "seat": "line",
+                "reason": "قاعدة خاصّة: الهمزة مضمومة وقبلها واو ساكنة، فتكتب مفردة على السطر."
+              }
+            ]
+          },
+          "template": "hamza"
+        },
+        {
+          "id": "khabar",
+          "label": "أنواع الخبر",
+          "storage_key_final": "tuter-grade5-khabar-final-v1",
+          "activities": {
+            "learn": {
+              "id": "learn",
+              "label": "الدرس والتمرين",
+              "page_title": "أنواع الخبر في الجملة الاسمية",
+              "intro": "في الجملة الاسمية: المبتدأ هو الشخص أو الشيء الذي نتحدّث عنه، والخبر هو المعلومة عنه. وللخبر خمسة أشكال.",
+              "type_cards": [
+                {
+                  "kind": "mufrad",
+                  "label": "خبر مفرد",
+                  "rule": "اسم لا يكوّن جملة.",
+                  "examples": "أخي مسرورٌ بالهدية.  الطالب ماهرٌ في القراءة.",
+                  "color_role": "accent"
+                },
+                {
+                  "kind": "fioliya",
+                  "label": "جملة فعلية",
+                  "rule": "يبدأ بفعل.",
+                  "examples": "الفلّاح يسقي الأشجار.  الطالب يكتب الواجب.",
+                  "color_role": "success"
+                },
+                {
+                  "kind": "ismiya",
+                  "label": "جملة اسمية",
+                  "rule": "يبدأ باسم يتصل به ضمير يعود على المبتدأ.",
+                  "examples": "الصفّ جدرانه مزيّنة.  الطالب ثيابه مرتّبة.",
+                  "color_role": "blue"
+                },
+                {
+                  "kind": "jar",
+                  "label": "شبه جملة: جار ومجرور",
+                  "rule": "يبدأ بحرف جر.",
+                  "examples": "كتاب العلوم في الحقيبة.  الطالب في الصف.",
+                  "color_role": "neutral"
+                },
+                {
+                  "kind": "tharf",
+                  "label": "شبه جملة: ظرف",
+                  "rule": "يبدأ بظرف زمان أو مكان.",
+                  "examples": "النحلة فوق الزهرة.  مسابقة القرآن الكريم غدًا.  الطالب أمام الباب.",
+                  "color_role": "warning"
+                }
+              ],
+              "how_to_tell": {
+                "title": "كيف أميّز؟",
+                "intro": "اسألي نفسك بالترتيب:",
+                "steps": [
+                  "١. هل يبدأ الخبر بفعل؟ → جملة فعلية",
+                  "٢. هل يبدأ بحرف جر؟ → شبه جملة (جار ومجرور)",
+                  "٣. هل يبدأ بظرف زمان أو مكان؟ → شبه جملة (ظرف)",
+                  "٤. هل يبدأ باسم معه ضمير يعود على المبتدأ؟ → جملة اسمية",
+                  "٥. إذا كان اسمًا لا يكوّن جملة → خبر مفرد"
+                ]
+              },
+              "pronoun_agreement": {
+                "title": "يتغيّر الضمير مع المبتدأ",
+                "body": "في الخبر الجملة الاسمية: الطالب ثيابُه مرتّبة، الطالبة ثيابُها مرتّبة، الطالبان/الطالبتان ثيابُهما مرتّبة، الطلاب ثيابُهم مرتّبة، الطالبات ثيابُهنّ مرتّبة."
+              },
+              "verb_agreement": {
+                "title": "يتغيّر الفعل مع المبتدأ",
+                "body": "في الخبر الجملة الفعلية: الطالب يدرس، الطالبة تدرس، الطالبان يدرسان، الطالبتان تدرسان، الطلاب يدرسون، الطالبات يدرُسنَ."
+              }
+            },
+            "practice": {
+              "start_label": "ابدئي تمرين تصنيف الجمل",
+              "question_prompt": "ما نوع الخبر في هذه الجملة؟",
+              "progress": "الجملة {n} من {m}",
+              "done_title": "انتهى تمرين الخبر!",
+              "replay": "أعيدي التمرين",
+              "back_to_lesson": "رجوع إلى الدرس",
+              "wrong_feedback": "ليس هذا النوع، لا بأس.",
+              "behaviour": "Repeatable. Shuffle all 13 practice sentences. She picks one of the five type labels. Instant feedback: correct type highlighted, message, then 'النوع: {label}', 'الخبر: {khabar}', and the why text. Then next sentence. Score and stars at the end. No missed-only replay (just replay all). Not saved."
+            },
+            "final": {
+              "id": "final",
+              "label": "الاختبار النهائي",
+              "intro": "اثنا عشر سؤالاً عن نوع الخبر وتحديد كلماته، بترتيب عشوائي. محاولة واحدة فقط، بلا تلميح أثناء الحل، ولا رجوع لتغيير إجابة سبقت. بعد الإنهاء تظهر النتيجة للولي وتُقفَل المحاولة.",
+              "question_count": 12,
+              "mix": {
+                "khabar_type": 6,
+                "khabar_words": 6,
+                "note": "Shuffle the 13 practice sentences; use the first 6 for type questions and the next 6 for 'which words are the khabar' questions (the 13th sentence is unused in that attempt). Type questions: prompt is the sentence, subprompt 'ما نوع الخبر في هذه الجملة؟', options are the five type labels in a fixed order, answer is the correct label. Words questions: subprompt 'ما الكلمات التي تكون الخبر؟', 4 options = the correct khabar span plus 3 other items' khabar spans, shuffled. Then shuffle the 12 questions together. Same one-attempt lock as the other finals."
+              }
+            },
+            "khabar_labels": {
+              "mufrad": "خبر مفرد",
+              "fioliya": "جملة فعلية",
+              "ismiya": "جملة اسمية",
+              "jar": "شبه جملة: جار ومجرور",
+              "tharf": "شبه جملة: ظرف"
+            },
+            "practice_items": [
+              {
+                "sentence": "حديقة الحيوان جميلةٌ",
+                "khabar": "جميلةٌ",
+                "kind": "mufrad",
+                "why": "الخبر هو جميلةٌ، وهو اسم لا يكوّن جملة."
+              },
+              {
+                "sentence": "المعلمة تشرح للطلاب",
+                "khabar": "تشرح للطلاب",
+                "kind": "fioliya",
+                "why": "الخبر يبدأ بالفعل تشرح، فهو جملة فعلية."
+              },
+              {
+                "sentence": "الزرافة رقبتها طويلة",
+                "khabar": "رقبتها طويلة",
+                "kind": "ismiya",
+                "why": "الخبر يبدأ باسم معه ضمير يعود على المبتدأ: رقبتُها."
+              },
+              {
+                "sentence": "الأطفال في حديقة الحيوانات",
+                "khabar": "في حديقة الحيوانات",
+                "kind": "jar",
+                "why": "الخبر يبدأ بحرف الجر في، فهو شبه جملة (جار ومجرور)."
+              },
+              {
+                "sentence": "الحيوانات خلف السور",
+                "khabar": "خلف السور",
+                "kind": "tharf",
+                "why": "الخبر يبدأ بالظرف خلف، فهو شبه جملة (ظرف مكان)."
+              },
+              {
+                "sentence": "الغرفة مرتبةٌ",
+                "khabar": "مرتبةٌ",
+                "kind": "mufrad",
+                "why": "الخبر هو مرتبةٌ، وهو اسم لا يكوّن جملة."
+              },
+              {
+                "sentence": "الرسام يرسم لوحة جميلة",
+                "khabar": "يرسم لوحة جميلة",
+                "kind": "fioliya",
+                "why": "الخبر يبدأ بالفعل يرسم، فهو جملة فعلية."
+              },
+              {
+                "sentence": "الأسماك في البحر",
+                "khabar": "في البحر",
+                "kind": "jar",
+                "why": "الخبر يبدأ بحرف الجر في، فهو شبه جملة (جار ومجرور)."
+              },
+              {
+                "sentence": "الطفل عيونه حزينة",
+                "khabar": "عيونه حزينة",
+                "kind": "ismiya",
+                "why": "الخبر يبدأ باسم معه ضمير يعود على المبتدأ: عيونُه."
+              },
+              {
+                "sentence": "أبي يتأخر في عمله",
+                "khabar": "يتأخر في عمله",
+                "kind": "fioliya",
+                "why": "الخبر يبدأ بالفعل يتأخر، فهو جملة فعلية."
+              },
+              {
+                "sentence": "الطلاب يصعدون الحافلة",
+                "khabar": "يصعدون الحافلة",
+                "kind": "fioliya",
+                "why": "الخبر يبدأ بالفعل يصعدون، فهو جملة فعلية."
+              },
+              {
+                "sentence": "أحمد وفراس يشاركان في المسابقة",
+                "khabar": "يشاركان في المسابقة",
+                "kind": "fioliya",
+                "why": "الخبر يبدأ بالفعل يشاركان، فهو جملة فعلية."
+              },
+              {
+                "sentence": "المسابقة غدًا",
+                "khabar": "غدًا",
+                "kind": "tharf",
+                "why": "الخبر هو الظرف غدًا، فهو شبه جملة (ظرف زمان)."
+              }
+            ]
+          },
+          "template": "khabar"
+        }
+      ]
+    }
+  ]
+}

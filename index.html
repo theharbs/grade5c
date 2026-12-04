@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grade 5C">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Grade 5C</title>
+<!--
+  Grade 5C — static study hub.
+  Lesson text lives in content.json. To add a lesson, add it to content.json
+  with a "template" of vocab | hamza | khabar and a new unique storage_key_final.
+
+  Add to the iPad Home Screen: open this site in Safari → Share → Add to Home Screen
+  → name it "Grade 5C" → Add. Afterwards always open the Home Screen icon, because
+  its saved final-test results are separate from Safari's.
+-->
+<style>
+:root{
+  --bg:#F7F4EE;--card:#FFFFFF;--text:#1C1917;--text2:#57534E;--text3:#78716C;
+  --border:#E7E1D6;--border-strong:#A8A29E;--fill2:#EFEAE1;
+  --primary:#0F766E;--primary-ink:#FFFFFF;--primary-soft:#CCEDE9;
+  --accent:#EA7A12;--accent-bg:#FFEBD2;--accent-ink:#9A3412;
+  --ok:#16A34A;--ok-bg:#DCFCE7;--ok-ink:#14532D;
+  --bad:#DC2626;--bad-bg:#FEE2E2;--bad-ink:#7F1D1D;
+  --warn:#CA8A04;--warn-bg:#FEF6C7;--warn-ink:#713F12;
+  --blue:#2563EB;--blue-bg:#DBEAFE;--blue-ink:#1E3A8A;
+  --star:#F5B301;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;
+  --font:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI","Tahoma","Arial",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.65;
+  padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));}
+#app{max-width:640px;margin:0 auto}
+button{font-family:inherit}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px;text-align:center;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0 0 16px;text-align:center;color:var(--text2);font-size:16px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row.center{justify-content:center}
+.col{display:flex;flex-direction:column;gap:10px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}.mb24{margin-bottom:24px}
+.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.center{text-align:center}
+.muted{color:var(--text2)}.faint{color:var(--text3)}
+.small{font-size:14px;line-height:1.5}.tiny{font-size:13px;line-height:1.5}
+
+.btn{font-size:18px;line-height:26px;font-weight:600;color:var(--text);background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--r-lg);min-height:52px;padding:12px 16px;cursor:pointer;text-align:center;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .12s,border-color .12s,transform .06s}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{cursor:default;opacity:.45}
+.btn-primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.btn-ok{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok);opacity:1!important}
+.btn-bad{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad);opacity:1!important}
+.btn-wide{flex:1 1 140px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs .btn{min-height:48px;padding:10px 16px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px}
+.note{border-radius:var(--r-lg);padding:12px 14px;font-size:16px;line-height:1.6}
+.note.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.note.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.note.bad{background:var(--bad-bg);color:var(--bad-ink)}
+
+.stars{display:flex;gap:8px;justify-content:center}
+.stars path.on{fill:var(--star);stroke:var(--star)}
+.stars path.off{fill:none;stroke:var(--border-strong)}
+
+.story{font-size:22px;line-height:40px;margin:0}
+.chip{font-family:inherit;font-size:22px;line-height:34px;font-weight:600;color:var(--accent-ink);background:var(--accent-bg);
+  border:none;border-bottom:2.5px solid var(--accent);border-radius:var(--r-sm);padding:0 5px;margin:0 1px;cursor:pointer;display:inline}
+.chip.sel{background:var(--accent);color:#fff}
+.hl{color:var(--accent-ink);background:var(--accent-bg);font-weight:600;padding:0 6px;border-radius:6px}
+.example{margin:12px 0 0;font-size:20px;line-height:32px;text-align:center}
+.blank{display:inline-block;min-width:88px;margin:0 6px;padding:2px 10px;border-bottom:3px solid var(--accent);
+  background:var(--accent-bg);border-radius:var(--r-sm);font-weight:600;color:var(--text3)}
+.blank.filled{color:var(--accent-ink)}
+
+.bar{height:8px;border-radius:99px;background:var(--fill2);overflow:hidden}
+.bar>div{height:100%;background:var(--ok);border-radius:99px;transition:width .2s}
+
+.flip{min-height:240px;padding:24px;border-radius:var(--r-xl);border:1px solid var(--border);background:var(--card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;
+  box-shadow:0 2px 0 rgba(0,0,0,.04);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.flip.back{background:#FFFDF8;border-color:var(--accent)}
+.flip:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+.prompt-guide{font-size:16px;color:var(--text2);margin-bottom:8px}
+.prompt-big{font-size:36px;line-height:48px;font-weight:700}
+.prompt-mid{font-size:24px;line-height:36px;font-weight:600}
+.prompt-sent{font-size:22px;line-height:36px}
+.feedback{margin-top:16px;padding:16px;border-radius:var(--r-lg);font-size:18px;line-height:28px;text-align:center}
+.feedback.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.feedback.no{background:var(--warn-bg);color:var(--warn-ink)}
+.feedback b{display:block;margin-bottom:4px}
+
+.lt{font-size:22px;line-height:30px;font-weight:700;margin:24px 0 8px}
+.lp{margin:0 0 12px;font-size:17px;line-height:28px}
+.page-title{font-size:24px;font-weight:700;text-align:center;margin:4px 0 12px}
+
+/* hamza strength contest */
+.ladder{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}
+.rung{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;padding:12px;border-radius:var(--r-lg);background:var(--card);border:1.5px solid var(--border)}
+.medal{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.rung-name{font-size:19px;font-weight:700}
+.rung-note{font-size:16px;color:var(--text2)}
+.power{height:10px;border-radius:99px;background:var(--fill2);margin-top:6px;overflow:hidden}
+.power>div{height:100%;border-radius:99px}
+.ladder-cap{font-size:13px;color:var(--text3);text-align:center;margin-top:2px}
+.exception{padding:16px;border-radius:var(--r-lg);background:var(--warn-bg);border:2px dashed var(--warn);margin-bottom:16px}
+.exception .lead{margin:0 0 10px;font-size:17px;line-height:28px;color:var(--warn-ink);font-weight:600}
+.exception p{margin:0 0 8px;font-size:16px;line-height:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips .btn{min-height:48px;padding:8px 14px;font-size:19px}
+.big-word{font-size:32px;line-height:48px;font-weight:700;text-align:center;margin-bottom:8px}
+.qmark{display:inline-block;min-width:44px;margin:0 4px;border-bottom:3px solid var(--accent);background:var(--accent-bg);border-radius:var(--r-sm);color:var(--accent-ink)}
+
+/* khabar type cards */
+.tcard{padding:14px 16px;margin-bottom:10px;border-radius:var(--r-lg);border:2px solid}
+.tcard .t{font-size:20px;font-weight:700;margin-bottom:4px}
+.tcard div{font-size:16px;line-height:26px}
+.k-accent{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent)}
+.k-success{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok)}
+.k-blue{background:var(--blue-bg);color:var(--blue-ink);border-color:var(--blue)}
+.k-neutral{background:var(--fill2);color:var(--text);border-color:var(--border-strong)}
+.k-warning{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn)}
+.steps p{margin:0 0 8px;font-size:17px;line-height:28px}
+.sentence-box{text-align:center;font-size:24px;line-height:36px;font-weight:600;margin-bottom:16px;padding:16px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--border)}
+
+/* final */
+.qrow{margin-bottom:10px;padding:14px;border-radius:var(--r-lg);border:1.5px solid}
+.qrow.ok{background:var(--ok-bg);border-color:var(--ok)}
+.qrow.miss{background:var(--bad-bg);border-color:var(--bad)}
+.qrow .meta{font-size:13px;color:var(--text2);margin-bottom:4px}
+.qrow .p{font-size:17px;line-height:26px;margin-bottom:6px}
+.qrow .right{font-size:16px;color:var(--bad-ink);font-weight:700}
+.send{display:block;font-size:19px;line-height:26px;font-weight:700;color:#fff;background:var(--primary);border-radius:var(--r-lg);
+  min-height:58px;padding:16px;text-align:center;text-decoration:none;box-shadow:0 3px 0 #0b5952}
+.send:active{transform:translateY(1px);box-shadow:0 2px 0 #0b5952}
+textarea.manual{width:100%;margin-top:8px;padding:10px;font-family:inherit;font-size:14px;line-height:22px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--card);color:var(--text)}
+.hold{font-size:13px;line-height:20px;color:var(--text3);background:transparent;border:1px solid var(--border);border-radius:var(--r-md);min-height:44px;padding:8px 12px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.holdbar{height:6px;margin:8px auto 0;max-width:320px;border-radius:99px;background:var(--fill2);overflow:hidden;visibility:hidden}
+.holdbar>div{height:100%;width:0;background:var(--primary)}
+.footer{margin-top:32px;text-align:center;color:var(--text3);font-size:13px;line-height:20px}
+details.howto{margin-top:20px;color:var(--text3);font-size:13px;line-height:22px}
+details.howto summary{cursor:pointer;text-align:center}
+details.howto ol{margin:8px 0 0;padding-inline-start:22px}
+.loading{text-align:center;color:var(--text2);padding:40px 0}
+</style>
+</head>
+<body>
+<div id="app"><p class="loading">…</p></div>
+<script>
+'use strict';
+/* ---------- small helpers ---------- */
+const EASTERN = '٠١٢٣٤٥٦٧٨٩';
+const arNum = n => String(n).replace(/[0-9]/g, d => EASTERN[Number(d)]);
+const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+function shuffle(items) {
+  const a = items.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v === true) el.setAttribute(k, '');
+    else el.setAttribute(k, v);
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c.nodeType ? c : String(c));
+  }
+  return el;
+}
+function btn(label, onClick, o = {}) {
+  const cls = ['btn'];
+  if (o.primary || o.selected) cls.push('btn-primary');
+  if (o.tone === 'ok') cls.push('btn-ok');
+  if (o.tone === 'bad') cls.push('btn-bad');
+  if (o.wide) cls.push('btn-wide');
+  if (o.cls) cls.push(o.cls);
+  return h('button', {
+    type: 'button', class: cls.join(' '), onclick: onClick, disabled: !!o.disabled,
+    'aria-pressed': o.selected === undefined ? null : String(!!o.selected)
+  }, label);
+}
+const STAR_PATH = 'M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.8 6.1 20.5l1.6-6.6L2.5 9.4l6.8-.6L12 2.5z';
+function stars(filled, total = 3) {
+  const wrap = h('div', { class: 'stars', role: 'img', 'aria-label': `النجوم: ${arNum(filled)} من ${arNum(total)}` });
+  for (let i = 0; i < total; i++) {
+    wrap.insertAdjacentHTML('beforeend',
+      `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" class="${i < filled ? 'on' : 'off'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`);
+  }
+  return wrap;
+}
+function scoreStars(score, total) {
+  if (total <= 0) return 0;
+  const r = score / total;
+  for (const t of U().practice_stars_by_ratio) if (r >= t.min_ratio) return t.stars;
+  return 0;
+}
+function splitAt(text, target) {
+  const i = text.indexOf(target);
+  if (i < 0) return { before: text, after: '' };
+  return { before: text.slice(0, i), after: text.slice(i + target.length) };
+}
+function exampleLine(example, target, cls = 'example') {
+  const p = splitAt(example, target);
+  return h('p', { class: cls }, p.before, h('span', { class: 'hl' }, target), p.after);
+}
+function scrollToPanel() {
+  const el = document.getElementById('panel');
+  if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/* ---------- content ---------- */
+let C = null;
+const U = () => C.ui_strings;
+const X = () => C.ui_strings.extra || {};
+const subjects = () => C.subjects.filter(s => s.lessons && s.lessons.length > 0);
+const subjectById = id => subjects().find(s => s.id === id) || subjects()[0];
+function templateOf(L) {
+  if (L.template) return L.template;
+  const a = L.activities || {};
+  if (a.words) return 'vocab';
+  if (a.hamza_items) return 'hamza';
+  if (a.practice_items) return 'khabar';
+  return 'unknown';
+}
+const yesMsg = i => { const l = U().encouragement_correct; return l[i % l.length]; };
+const noMsg = i => { const l = U().encouragement_wrong; return l[i % l.length]; };
+
+/* ---------- app state (session only) ---------- */
+const st = {
+  subjectId: null, lessonId: null,
+  vocabTab: 'story', lessonView: 'learn',
+  known: {},      // lessonId -> { wordId: true|false }
+  a: {},          // current activity state, reset when the tab/lesson changes
+  persistOk: true
+};
+function resetActivity() { st.a = {}; }
+function currentSubject() { return subjectById(st.subjectId); }
+function currentLesson() { const s = currentSubject(); return s.lessons.find(l => l.id === st.lessonId) || s.lessons[0]; }
+
+/* ---------- final-test storage ---------- */
+const finalMemory = {};
+function isStoredFinal(v) {
+  return v && typeof v === 'object' && v.version === 1 &&
+    (v.status === 'in-progress' || v.status === 'complete' || v.status === 'incomplete') &&
+    Array.isArray(v.questions) && Array.isArray(v.chosen);
+}
+function loadFinal(key) {
+  try { const raw = localStorage.getItem(key); if (!raw) return null; const p = JSON.parse(raw); return isStoredFinal(p) ? p : null; }
+  catch (e) { return null; }
+}
+function saveFinal(key, rec) { try { localStorage.setItem(key, JSON.stringify(rec)); return true; } catch (e) { return false; } }
+function clearFinal(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
+function closeAttempt(rec, status) { return Object.assign({}, rec, { status, finishedAt: rec.finishedAt || new Date().toISOString() }); }
+function readFinal(key) {
+  if (Object.prototype.hasOwnProperty.call(finalMemory, key)) return finalMemory[key];
+  const loaded = loadFinal(key);
+  if (loaded && loaded.status === 'in-progress') {
+    const closed = closeAttempt(loaded, 'incomplete');
+    saveFinal(key, closed);
+    finalMemory[key] = closed;
+    return closed;
+  }
+  finalMemory[key] = loaded;
+  return loaded;
+}
+function writeFinal(key, rec) {
+  finalMemory[key] = rec;
+  if (rec) { const ok = saveFinal(key, rec); st.persistOk = ok; return ok; }
+  clearFinal(key); return true;
+}
+function isLocked(key) { const r = readFinal(key); return !!r && (r.status === 'complete' || r.status === 'incomplete'); }
+function finalizeAllInProgress() {
+  for (const key of Object.keys(finalMemory)) {
+    const cur = finalMemory[key];
+    if (cur && cur.status === 'in-progress') writeFinal(key, closeAttempt(cur, 'incomplete'));
+  }
+}
+function storageWorks() {
+  try { const k = 'tuter-grade5-probe'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; }
+  catch (e) { return false; }
+}
+function finalScore(rec) {
+  let n = 0;
+  rec.questions.forEach((q, i) => { const c = rec.chosen[i]; if (c !== null && c !== undefined && c === q.answer) n++; });
+  return n;
+}
+function finalGrade(score, total) {
+  const r = total <= 0 ? 0 : score / total;
+  for (const g of U().final_grades) if (r >= g.min_ratio) return g;
+  return U().final_grades[U().final_grades.length - 1];
+}
+function formatDubai(iso) {
+  try {
+    const text = new Intl.DateTimeFormat('ar-AE-u-nu-arab', {
+      timeZone: 'Asia/Dubai', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true
+    }).format(new Date(iso));
+    return `${arNum(text)} (توقيت الإمارات)`;
+  } catch (e) { return iso; }
+}
+
+/* =================================================================
+   VOCAB TEMPLATE
+   ================================================================= */
+const vWords = L => L.activities.words;
+const vWord = (L, id) => vWords(L).find(w => w.id === id);
+function vGroups(L) {
+  const words = vWords(L);
+  const out = [];
+  for (let i = 0; i < words.length; i += 5) {
+    const slice = words.slice(i, i + 5);
+    out.push({ id: `g${i}`, label: `الكلمات ${arNum(i + 1)}–${arNum(i + slice.length)}`, ids: slice.map(w => w.id) });
+  }
+  const allLabel = (U().group_picker.groups.find(g => g.id === 'all') || {}).label || 'كل الكلمات';
+  if (out.length > 1) out.push({ id: 'all', label: allLabel, ids: words.map(w => w.id) });
+  else out[0].id = 'all';
+  return out;
+}
+const vGroupIds = (L, gid) => (vGroups(L).find(g => g.id === gid) || vGroups(L)[vGroups(L).length - 1]).ids;
+
+function groupPicker(L, current, onChange) {
+  return h('div', { class: 'mb16' },
+    h('div', { class: 'row' }, vGroups(L).map(g => btn(g.label, () => onChange(g.id), { selected: current === g.id }))),
+    h('div', { class: 'tiny faint', style: 'margin-top:6px' }, U().group_picker.hint));
+}
+
+function knownCount(L) { const k = st.known[L.id] || {}; return vWords(L).filter(w => k[w.id] === true).length; }
+function knownStars(n, total) {
+  if (total === 15) { for (const t of U().known_stars_thresholds) if (n >= t.min_known) return t.stars; return 0; }
+  if (n >= total) return 3; if (n >= Math.round(total * 2 / 3)) return 2; if (n >= Math.round(total / 3)) return 1; return 0;
+}
+
+function storyPanel(L) {
+  const a = st.a.story || (st.a.story = { open: null });
+  const S = L.activities.story;
+  const kids = [
+    h('p', { class: 'center muted mb16', style: 'font-size:16px' }, S.instructions),
+    h('p', { class: 'story' }, S.bits.map(b => {
+      if (b.word_id === undefined || b.word_id === null) return b.text;
+      return h('button', {
+        type: 'button', class: 'chip' + (a.open === b.word_id ? ' sel' : ''), 'aria-expanded': String(a.open === b.word_id),
+        onclick: () => { a.open = a.open === b.word_id ? null : b.word_id; render(); }
+      }, b.text);
+    }))
+  ];
+  const w = a.open !== null ? vWord(L, a.open) : null;
+  if (w) kids.push(h('div', { class: 'card mt20' },
+    h('div', { style: 'font-size:24px;font-weight:700;margin-bottom:8px' }, w.word),
+    h('div', { style: 'font-size:18px;line-height:28px' }, w.meaning),
+    exampleLine(w.example, w.target)));
+  return h('div', null, kids);
+}
+
+function cardsPanel(L) {
+  const first = vGroups(L)[0].id;
+  const a = st.a.cards || (st.a.cards = { group: first, order: vGroupIds(L, first), index: 0, flipped: false });
+  const known = st.known[L.id] || (st.known[L.id] = {});
+  const idx = a.index >= 0 && a.index < a.order.length ? a.index : 0;
+  const card = vWord(L, a.order[idx]);
+  const mark = known[card.id];
+  const groupKnown = a.order.filter(id => known[id] === true).length;
+  const flip = () => { a.flipped = !a.flipped; render(); };
+  const go = d => { const n = idx + d; if (n < 0 || n >= a.order.length) return; a.index = n; a.flipped = false; render(); };
+  const c = U().common;
+
+  const face = a.flipped
+    ? h('div', null,
+        h('div', { style: 'font-size:18px;color:var(--text2);margin-bottom:8px' }, card.word),
+        h('div', { style: 'font-size:26px;line-height:36px;font-weight:700' }, card.meaning),
+        exampleLine(card.example, card.target))
+    : h('div', null,
+        h('div', { style: 'font-size:40px;line-height:52px;font-weight:700' }, card.word),
+        h('div', { style: 'margin-top:16px;font-size:16px;color:var(--text3)' }, L.activities.cards.front_hint));
+
+  return h('div', null,
+    groupPicker(L, a.group, gid => { a.group = gid; a.order = vGroupIds(L, gid); a.index = 0; a.flipped = false; render(); }),
+    h('div', { class: 'center muted', style: 'font-size:16px;margin-bottom:10px' },
+      `البطاقة ${arNum(idx + 1)} من ${arNum(a.order.length)} · أعرفها ${arNum(groupKnown)} / ${arNum(a.order.length)}`),
+    h('div', { class: 'bar mb16' }, h('div', { style: `width:${a.order.length ? (groupKnown / a.order.length) * 100 : 0}%` })),
+    h('div', {
+      class: 'flip' + (a.flipped ? ' back' : ''), role: 'button', tabindex: '0', id: 'flipcard',
+      'aria-label': a.flipped ? 'إظهار الكلمة' : 'إظهار المعنى',
+      onclick: flip,
+      onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } }
+    }, face),
+    h('div', { class: 'row mt16' },
+      btn(c.prev, () => go(-1), { wide: true, disabled: idx === 0 }),
+      btn(c.next, () => go(1), { wide: true, primary: true, disabled: idx >= a.order.length - 1 })),
+    h('div', { class: 'row mt12' },
+      btn(c.i_know_it, () => { known[card.id] = true; render(); }, { wide: true, tone: mark === true ? 'ok' : null }),
+      btn(c.still_learning, () => { known[card.id] = false; render(); }, { wide: true, tone: mark === false ? 'bad' : null })),
+    h('div', { class: 'center mt12' },
+      btn(c.shuffle_cards, () => { a.order = shuffle(a.order); a.index = 0; a.flipped = false; render(); })));
+}
+
+function buildPractice(L, kind, gid, onlyIds) {
+  const all = vWords(L);
+  const pool = vGroupIds(L, gid).map(id => vWord(L, id));
+  const subset = onlyIds && onlyIds.length ? pool.filter(w => onlyIds.indexOf(w.id) >= 0) : pool;
+  const source = subset.length ? subset : pool;
+  return shuffle(source).map(w => {
+    const others = shuffle(all.filter(x => x.id !== w.id)).slice(0, 3);
+    if (kind === 'blank') return { id: w.id, answer: w.target, options: shuffle([w.target, ...others.map(x => x.target)]) };
+    const toMeaning = kind === 'wordToMeaning';
+    const answer = toMeaning ? w.meaning : w.word;
+    return { id: w.id, prompt: toMeaning ? w.word : w.meaning, answer,
+      options: shuffle([answer, ...others.map(x => toMeaning ? x.meaning : x.word)]) };
+  });
+}
+
+function playPanel(L, mode /* quiz | blank */) {
+  const a = st.a.play || (st.a.play = { group: 'all', dir: 'wordToMeaning', qs: null });
+  const c = U().common;
+  const Q = L.activities.quiz, B = L.activities.blank;
+  const start = only => {
+    a.qs = buildPractice(L, mode === 'quiz' ? a.dir : 'blank', a.group, only);
+    a.index = 0; a.picked = null; a.score = 0; a.missed = []; a.done = false;
+    render(); scrollToPanel();
+  };
+
+  if (!a.qs) {
+    return h('div', null,
+      groupPicker(L, a.group, gid => { a.group = gid; render(); }),
+      mode === 'quiz'
+        ? h('div', null,
+            h('div', { class: 'center muted mb8', style: 'font-size:16px' }, X().choose_direction || ''),
+            h('div', { class: 'row center mb20' },
+              btn(Q.kind_labels.wordToMeaning, () => { a.dir = 'wordToMeaning'; render(); }, { selected: a.dir === 'wordToMeaning' }),
+              btn(Q.kind_labels.meaningToWord, () => { a.dir = 'meaningToWord'; render(); }, { selected: a.dir === 'meaningToWord' })))
+        : h('p', { class: 'center muted', style: 'font-size:16px;margin:0 0 20px' }, B.instructions),
+      h('div', { class: 'center' }, btn(mode === 'quiz' ? c.start_quiz : c.start_blank, () => start(), { primary: true })));
+  }
+
+  if (a.done) {
+    const total = a.qs.length;
+    const m = U().practice_end_messages;
+    return h('div', { class: 'center' },
+      h('div', { style: 'font-size:26px;font-weight:700;margin-bottom:8px' }, c.exercise_done),
+      h('p', { style: 'font-size:22px;margin:0 0 12px' }, fmt(c.your_score, { score: arNum(a.score), total: arNum(total) })),
+      stars(scoreStars(a.score, total)),
+      h('p', { class: 'muted', style: 'margin:12px 0 20px' }, a.score === total ? m.perfect : a.score / total >= 0.6 ? m.good : m.retry),
+      h('div', { class: 'row center' },
+        a.missed.length ? btn(c.replay_missed, () => start(a.missed.slice()), { primary: true }) : null,
+        btn(c.play_again, () => start()),
+        btn(c.change_settings, () => { a.qs = null; a.done = false; render(); })));
+  }
+
+  const q = a.qs[a.index];
+  const w = vWord(L, q.id);
+  const picked = a.picked;
+  const correct = picked !== null && picked === q.answer;
+  const choose = opt => {
+    if (a.picked !== null) return;
+    a.picked = opt;
+    if (opt === q.answer) a.score++; else a.missed.push(q.id);
+    render();
+  };
+  const next = () => {
+    if (a.index >= a.qs.length - 1) { a.done = true; render(); scrollToPanel(); return; }
+    a.index++; a.picked = null; render(); scrollToPanel();
+  };
+  let promptEl;
+  if (mode === 'blank') {
+    const p = splitAt(w.example, w.target);
+    promptEl = h('p', { class: 'center prompt-sent', style: 'margin:16px 0' }, p.before,
+      h('span', { class: 'blank' + (picked !== null ? ' filled' : '') }, picked !== null ? w.target : '……'), p.after);
+  } else {
+    promptEl = h('div', { class: 'center', style: 'margin:16px 0 8px' },
+      h('div', { class: 'prompt-guide' }, a.dir === 'wordToMeaning' ? Q.prompt_word_to_meaning : Q.prompt_meaning_to_word),
+      h('div', { class: a.dir === 'wordToMeaning' ? 'prompt-big' : 'prompt-mid' }, q.prompt));
+  }
+  return h('div', null,
+    h('div', { class: 'center muted mb8', style: 'font-size:16px' },
+      `${fmt(c.question_n_of_m, { n: arNum(a.index + 1), m: arNum(a.qs.length) })} · النجوم ${arNum(a.score)}`),
+    stars(scoreStars(a.score, a.qs.length)),
+    promptEl,
+    h('div', { class: 'col', style: 'margin-top:8px' }, q.options.map(opt => {
+      let tone = null;
+      if (picked !== null && opt === q.answer) tone = 'ok';
+      if (picked !== null && opt === picked && opt !== q.answer) tone = 'bad';
+      return btn(opt, () => choose(opt), { wide: true, tone });
+    })),
+    picked !== null ? h('div', { class: 'feedback ' + (correct ? 'ok' : 'no') },
+      h('b', null, correct ? yesMsg(a.index) : noMsg(a.index)),
+      !correct ? h('div', null, fmt(X().answer_label || 'الإجابة: {answer}', { answer: q.answer })) : null) : null,
+    picked !== null ? h('div', { class: 'center mt16' },
+      btn(a.index >= a.qs.length - 1 ? c.show_result : c.next_question, next, { primary: true })) : null);
+}
+
+function buildVocabFinal(L) {
+  const words = vWords(L);
+  const labels = U().kind_labels;
+  const mix = (L.activities.final && L.activities.final.mix) || {};
+  let n1 = mix.wordToMeaning, n2 = mix.meaningToWord, n3 = mix.blank;
+  if (!(n1 + n2 + n3 === words.length)) { n1 = Math.ceil(words.length / 3); n2 = Math.ceil((words.length - n1) / 2); n3 = words.length - n1 - n2; }
+  const kinds = shuffle([].concat(Array(n1).fill('wordToMeaning'), Array(n2).fill('meaningToWord'), Array(n3).fill('blank')));
+  return shuffle(words).map((w, i) => {
+    const kind = kinds[i] || 'wordToMeaning';
+    const others = shuffle(words.filter(x => x.id !== w.id)).slice(0, 3);
+    if (kind === 'blank') {
+      const p = splitAt(w.example, w.target);
+      return { id: `${L.id}-${w.id}`, kind, kindLabel: labels.blank, prompt: w.example, answer: w.target,
+        options: shuffle([w.target, ...others.map(x => x.target)]), example: w.example, target: w.target,
+        display: 'blank', blankBefore: p.before, blankAfter: p.after };
+    }
+    const toMeaning = kind === 'wordToMeaning';
+    const answer = toMeaning ? w.meaning : w.word;
+    return { id: `${L.id}-${w.id}`, kind, kindLabel: labels[kind], prompt: toMeaning ? w.word : w.meaning, answer,
+      options: shuffle([answer, ...others.map(x => toMeaning ? x.meaning : x.word)]),
+      example: w.example, target: w.target, display: 'choices',
+      subprompt: toMeaning ? L.activities.quiz.prompt_word_to_meaning : L.activities.quiz.prompt_meaning_to_word };
+  });
+}
+
+/* =================================================================
+   HAMZA TEMPLATE
+   ================================================================= */
+const SEATS = ['alif', 'waw', 'yaa', 'line'];
+const HAMZA_LETTERS = 'أإؤئء';
+const HARAKAT = 'ًٌٍَُِّْ';
+function swapHamzaSeat(word, seatChar) {
+  for (let i = 0; i < word.length; i++) {
+    if (HAMZA_LETTERS.indexOf(word[i]) < 0) continue;
+    const next = word[i + 1];
+    const hasMark = next !== undefined && HARAKAT.indexOf(next) >= 0;
+    return word.slice(0, i) + seatChar + (hasMark ? next : '') + word.slice(hasMark ? i + 2 : i + 1);
+  }
+  return word;
+}
+function hamzaWrongForms(item, chars) {
+  const forms = [], seen = new Set([item.word]);
+  for (const s of SEATS) {
+    if (s === item.seat) continue;
+    const f = swapHamzaSeat(item.word, chars[s]);
+    if (f && !seen.has(f)) { seen.add(f); forms.push(f); }
+  }
+  if (!forms.length) for (const s of SEATS) {
+    if (s === item.seat) continue;
+    const f = item.before + chars[s] + item.after;
+    if (!seen.has(f)) { seen.add(f); forms.push(f); }
+  }
+  return forms;
+}
+function buildHamzaFinal(L) {
+  const items = L.activities.hamza_items;
+  const chars = L.activities.learn.seat_chars;
+  const labels = U().kind_labels;
+  const mix = (L.activities.final && L.activities.final.mix) || { spelling: 6, taaleel: 6 };
+  const picked = [], used = new Set();
+  for (const s of SEATS) {
+    const one = shuffle(items.filter(x => x.seat === s && !used.has(x.id)))[0];
+    if (one) { picked.push(one); used.add(one.id); }
+  }
+  const spellingItems = picked.concat(shuffle(items.filter(x => !used.has(x.id)))).slice(0, mix.spelling);
+  const spellingQs = spellingItems.map(item => ({
+    id: `spell-${item.id}`, kind: 'spelling', kindLabel: labels.spelling,
+    prompt: `${item.before}…${item.after}`, subprompt: 'ما الكتابة الصحيحة لهذه الكلمة؟',
+    display: 'blank', blankBefore: item.before, blankAfter: item.after,
+    answer: item.word, options: shuffle([item.word, ...hamzaWrongForms(item, chars).slice(0, 3)])
+  }));
+  const pool = shuffle(items);
+  const tItems = [], usedR = new Set();
+  for (const it of pool) { if (usedR.has(it.reason)) continue; usedR.add(it.reason); tItems.push(it); if (tItems.length >= mix.taaleel) break; }
+  while (tItems.length < mix.taaleel) { const extra = pool.find(x => tItems.every(t => t.id !== x.id)); if (!extra) break; tItems.push(extra); }
+  const taaleelQs = tItems.map(item => {
+    const distract = [], seen = new Set([item.reason]);
+    for (const o of shuffle(items.filter(x => x.id !== item.id))) { if (seen.has(o.reason)) continue; seen.add(o.reason); distract.push(o.reason); if (distract.length >= 3) break; }
+    return { id: `why-${item.id}`, kind: 'taaleel', kindLabel: labels.taaleel,
+      prompt: `لماذا كُتبت الهمزة في «${item.word}» بهذا الشكل؟`, subprompt: 'اختاري التعليل الصحيح',
+      display: 'choices', answer: item.reason, options: shuffle([item.reason, ...distract]) };
+  });
+  return shuffle(spellingQs.concat(taaleelQs));
+}
+function pickHamzaRound(items) {
+  const must = [];
+  for (const s of SEATS) { const one = shuffle(items.filter(x => x.seat === s))[0]; if (one) must.push(one); }
+  const rest = shuffle(items.filter(x => must.every(m => m.id !== x.id)));
+  return shuffle(must.concat(rest).slice(0, 10));
+}
+const LADDER_COLORS = ['#7C3AED', '#2563EB', '#EA7A12', '#A8A29E'];
+function hamzaLesson(L) {
+  const A = L.activities, learn = A.learn, P = A.practice;
+  const a = st.a.hamza || (st.a.hamza = { open: null, playing: false });
+  const ex = X();
+  const start = () => { a.round = pickHamzaRound(A.hamza_items); a.index = 0; a.picked = null; a.score = 0; a.done = false; a.playing = true; render(); scrollToPanel(); };
+
+  if (a.playing && a.done) {
+    const n = a.round.length;
+    return h('div', { class: 'center' },
+      h('div', { style: 'font-size:24px;font-weight:700;margin-bottom:8px' }, P.done_title),
+      h('p', { style: 'font-size:20px;margin:0 0 12px' }, fmt(U().common.your_score, { score: arNum(a.score), total: arNum(n) })),
+      stars(scoreStars(a.score, n)),
+      h('p', { class: 'muted', style: 'margin:12px 0 20px' }, a.score === n ? P.perfect : P.ok),
+      h('div', { class: 'row center' },
+        btn(P.replay, start, { primary: true }),
+        btn(P.back_to_lesson, () => { a.playing = false; render(); scrollToPanel(); })));
+  }
+
+  if (a.playing) {
+    const q = a.round[a.index];
+    const picked = a.picked, correct = picked === q.seat;
+    const middle = q.word.slice(q.before.length, q.word.length - q.after.length);
+    return h('div', null,
+      h('div', { class: 'center muted mb12' }, fmt(U().common.question_n_of_m, { n: arNum(a.index + 1), m: arNum(a.round.length) })),
+      h('p', { class: 'center muted', style: 'font-size:16px;margin:0 0 8px' }, P.question_prompt),
+      h('div', { class: 'big-word' }, q.before, h('span', { class: 'qmark' }, picked !== null ? middle : '؟'), q.after),
+      h('p', { class: 'center muted', style: 'font-size:16px;margin:0 0 16px' }, fmt(P.shows_vowels, { hamza: q.hamza, prev: q.prev })),
+      h('div', { class: 'col' }, SEATS.map(s => {
+        let tone = null;
+        if (picked !== null && s === q.seat) tone = 'ok';
+        if (picked !== null && s === picked && s !== q.seat) tone = 'bad';
+        return btn(learn.seat_labels[s], () => { if (a.picked !== null) return; a.picked = s; if (s === q.seat) a.score++; render(); }, { wide: true, tone });
+      })),
+      picked !== null ? h('div', { class: 'feedback ' + (correct ? 'ok' : 'no'), style: 'font-size:17px' },
+        h('b', null, correct ? yesMsg(a.index) : P.wrong_feedback),
+        h('div', null, fmt(ex.word_label || 'الكلمة: {word}', { word: q.word })),
+        h('div', { style: 'margin-top:4px' }, fmt(ex.reason_label || 'التعليل: {reason}', { reason: q.reason }))) : null,
+      picked !== null ? h('div', { class: 'center mt16' }, btn(
+        a.index >= a.round.length - 1 ? U().common.show_result : U().common.next_question,
+        () => { if (a.index >= a.round.length - 1) a.done = true; else { a.index++; a.picked = null; } render(); scrollToPanel(); },
+        { primary: true })) : null);
+  }
+
+  // lesson view
+  const kids = [h('div', { class: 'page-title' }, L.label)];
+  for (const sec of learn.sections) {
+    kids.push(h('div', { class: 'lt' }, sec.title));
+    if (sec.ladder) {
+      kids.push(h('p', { class: 'lp' }, sec.body));
+      kids.push(h('div', { class: 'ladder' }, sec.ladder.map((r, i) =>
+        h('div', { class: 'rung', style: `border-color:${LADDER_COLORS[i]}` },
+          h('div', { class: 'medal', style: `background:${LADDER_COLORS[i]}` }, r.rank),
+          h('div', null,
+            h('div', { class: 'rung-name' }, r.vowel),
+            h('div', { class: 'rung-note' }, r.note),
+            h('div', { class: 'power', 'aria-hidden': 'true' }, h('div', { style: `width:${100 - i * 25}%;background:${LADDER_COLORS[i]}` })))))));
+    } else if (sec.examples) {
+      for (const e of sec.examples) kids.push(h('p', { class: 'lp card', style: 'padding:12px 14px;margin-bottom:8px' }, e));
+    } else if (sec.cases) {
+      kids.push(h('div', { class: 'exception' }, h('p', { class: 'lead' }, sec.intro), sec.cases.map(c => h('p', null, c))));
+    } else if (sec.note && /tappable/.test(sec.note)) {
+      kids.push(h('p', { class: 'lp' }, sec.body));
+      kids.push(h('div', { class: 'chips' }, A.hamza_items.map(it =>
+        btn(it.word, () => { a.open = a.open === it.id ? null : it.id; render(); }, { selected: a.open === it.id }))));
+      const open = A.hamza_items.find(x => x.id === a.open);
+      if (open) kids.push(h('div', { class: 'card mb20' },
+        h('div', { style: 'font-size:28px;font-weight:700;margin-bottom:6px' }, open.word),
+        h('div', { class: 'muted', style: 'font-size:16px;margin-bottom:6px' }, `حركة الهمزة: ${open.hamza} · ما قبلها: ${open.prev} · ${learn.seat_labels[open.seat]}`),
+        h('div', { style: 'font-size:17px;line-height:28px' }, fmt(ex.reason_label || 'التعليل: {reason}', { reason: open.reason }))));
+    } else if (sec.body) {
+      kids.push(h('p', { class: 'lp' }, sec.body));
+    }
+  }
+  kids.push(h('div', { class: 'center mt16' }, btn(P.start_label, start, { primary: true })));
+  return h('div', null, kids);
+}
+
+/* =================================================================
+   KHABAR TEMPLATE
+   ================================================================= */
+const KINDS = ['mufrad', 'fioliya', 'ismiya', 'jar', 'tharf'];
+function buildKhabarFinal(L) {
+  const A = L.activities, items = shuffle(A.practice_items), labels = U().kind_labels;
+  const mix = (A.final && A.final.mix) || { khabar_type: 6, khabar_words: 6 };
+  const typeItems = items.slice(0, mix.khabar_type);
+  const identItems = items.slice(mix.khabar_type, mix.khabar_type + mix.khabar_words);
+  const typeLabels = KINDS.map(k => A.khabar_labels[k]);
+  const typeQs = typeItems.map(it => ({ id: `type-${it.sentence}`, kind: 'khabar-type', kindLabel: labels['khabar-type'],
+    prompt: it.sentence, subprompt: 'ما نوع الخبر في هذه الجملة؟', display: 'choices',
+    answer: A.khabar_labels[it.kind], options: typeLabels.slice() }));
+  const identQs = identItems.map(it => {
+    const d = shuffle(A.practice_items.filter(x => x.khabar !== it.khabar)).slice(0, 3).map(x => x.khabar);
+    return { id: `which-${it.sentence}`, kind: 'khabar-words', kindLabel: labels['khabar-words'],
+      prompt: it.sentence, subprompt: 'ما الكلمات التي تكون الخبر؟', display: 'choices',
+      answer: it.khabar, options: shuffle([it.khabar, ...d]) };
+  });
+  return shuffle(typeQs.concat(identQs));
+}
+function khabarLesson(L) {
+  const A = L.activities, learn = A.learn, P = A.practice, ex = X();
+  const a = st.a.khabar || (st.a.khabar = { playing: false });
+  const start = () => { a.round = shuffle(A.practice_items); a.index = 0; a.picked = null; a.score = 0; a.done = false; a.playing = true; render(); scrollToPanel(); };
+
+  if (a.playing && a.done) {
+    const n = a.round.length;
+    return h('div', { class: 'center' },
+      h('div', { style: 'font-size:24px;font-weight:700;margin-bottom:8px' }, P.done_title),
+      h('p', { style: 'font-size:20px;margin:0 0 12px' }, fmt(U().common.your_score, { score: arNum(a.score), total: arNum(n) })),
+      stars(scoreStars(a.score, n)),
+      h('div', { class: 'row center mt20' },
+        btn(P.replay, start, { primary: true }),
+        btn(P.back_to_lesson, () => { a.playing = false; render(); scrollToPanel(); })));
+  }
+
+  if (a.playing) {
+    const q = a.round[a.index], picked = a.picked, correct = picked === q.kind;
+    return h('div', null,
+      h('div', { class: 'center muted mb12' }, fmt(P.progress, { n: arNum(a.index + 1), m: arNum(a.round.length) })),
+      h('p', { class: 'center muted', style: 'font-size:16px;margin:0 0 10px' }, P.question_prompt),
+      h('div', { class: 'sentence-box' }, q.sentence),
+      h('div', { class: 'col' }, KINDS.map(k => {
+        let tone = null;
+        if (picked !== null && k === q.kind) tone = 'ok';
+        if (picked !== null && k === picked && k !== q.kind) tone = 'bad';
+        return btn(A.khabar_labels[k], () => { if (a.picked !== null) return; a.picked = k; if (k === q.kind) a.score++; render(); }, { wide: true, tone });
+      })),
+      picked !== null ? h('div', { class: 'feedback ' + (correct ? 'ok' : 'no'), style: 'font-size:17px' },
+        h('b', null, correct ? yesMsg(a.index) : P.wrong_feedback),
+        h('div', null, fmt(ex.type_label || 'النوع: {label}', { label: A.khabar_labels[q.kind] })),
+        h('div', null, fmt(ex.khabar_label || 'الخبر: {khabar}', { khabar: q.khabar })),
+        h('div', null, q.why)) : null,
+      picked !== null ? h('div', { class: 'center mt16' }, btn(
+        a.index >= a.round.length - 1 ? U().common.show_result : (ex.next_sentence || U().common.next),
+        () => { if (a.index >= a.round.length - 1) a.done = true; else { a.index++; a.picked = null; } render(); scrollToPanel(); },
+        { primary: true })) : null);
+  }
+
+  return h('div', null,
+    h('div', { class: 'page-title' }, learn.page_title),
+    h('p', { class: 'lp' }, learn.intro),
+    learn.type_cards.map(c => h('div', { class: `tcard k-${c.color_role}` },
+      h('div', { class: 't' }, c.label), h('div', null, c.rule), h('div', null, c.examples))),
+    h('div', { class: 'lt' }, learn.how_to_tell.title),
+    h('p', { class: 'lp' }, learn.how_to_tell.intro),
+    h('div', { class: 'steps card' }, learn.how_to_tell.steps.map(s => h('p', null, s))),
+    h('div', { class: 'lt' }, learn.pronoun_agreement.title),
+    h('p', { class: 'lp' }, learn.pronoun_agreement.body),
+    h('div', { class: 'lt' }, learn.verb_agreement.title),
+    h('p', { class: 'lp' }, learn.verb_agreement.body),
+    h('div', { class: 'center mt16' }, btn(P.start_label, start, { primary: true })));
+}
+
+/* =================================================================
+   SHARED FINAL-TEST ENGINE
+   ================================================================= */
+const FINAL_BUILDERS = { vocab: buildVocabFinal, hamza: buildHamzaFinal, khabar: buildKhabarFinal };
+
+function buildResultMessage(subjectName, lessonName, rec) {
+  const total = rec.questions.length, score = finalScore(rec);
+  const percent = total ? Math.round((score / total) * 100) : 0;
+  const lines = [
+    'نتيجة الاختبار النهائي',
+    `المادة: ${subjectName}`,
+    `الدرس: ${lessonName}`,
+    `النتيجة: ${arNum(score)} من ${arNum(total)} (${arNum(percent)}٪)`,
+    `الحالة: ${rec.status === 'incomplete' ? 'غير مكتمل' : 'مكتمل'}`,
+    `التاريخ: ${formatDubai(rec.finishedAt || rec.startedAt)}`,
+    ''
+  ];
+  const missed = [];
+  rec.questions.forEach((q, i) => { const c = rec.chosen[i]; if (c === null || c === undefined || c !== q.answer) missed.push([q, c]); });
+  if (!missed.length) lines.push('لم تخطئ في أي سؤال.');
+  else {
+    lines.push('الأسئلة التي أخطأت فيها:');
+    missed.forEach(([q, c], n) => {
+      lines.push(`${arNum(n + 1)}. ${q.prompt}`);
+      lines.push(`إجابتها: ${c === null || c === undefined ? 'لم تُجَب' : c}`);
+      lines.push(`الصحيحة: ${q.answer}`);
+    });
+  }
+  return lines.join('\n');
+}
+function isAppleIos() {
+  const ua = navigator.userAgent || '', pf = navigator.platform || '';
+  if (/iPhone|iPod|iPad/i.test(ua) || /iPhone|iPod|iPad/i.test(pf)) return true;
+  const touch = typeof navigator.maxTouchPoints === 'number' ? navigator.maxTouchPoints : 0;
+  return touch > 1 && /Mac/i.test(pf + ' ' + ua);
+}
+function smsUrl(text) { const b = encodeURIComponent(text); return isAppleIos() ? `sms:&body=${b}` : `sms:?body=${b}`; }
+
+function shareBar(text) {
+  const a = st.a;
+  const c = U().common;
+  const copy = () => {
+    const done = ok => { a.copyNote = ok ? U().copy_ok : U().copy_fail; a.copyFailed = !ok; render(); };
+    const legacy = () => {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.top = '0'; area.style.opacity = '0';
+        document.body.appendChild(area); area.select(); area.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy'); document.body.removeChild(area); done(ok);
+      } catch (e) { done(false); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), legacy);
+    else legacy();
+  };
+  const canShare = typeof navigator.share === 'function';
+  const share = () => {
+    navigator.share({ title: 'نتيجة الاختبار النهائي', text })
+      .then(() => { a.shareNote = U().share_ok; render(); })
+      .catch(err => { if (err && err.name === 'AbortError') return; a.shareNote = U().share_fail; render(); });
+  };
+  return h('div', { class: 'center', style: 'margin:0 0 24px' },
+    h('a', { class: 'send', href: smsUrl(text) }, c.send_to_dad),
+    h('div', { class: 'row center', style: 'margin-top:10px' },
+      btn(c.copy_result, copy),
+      canShare ? btn(c.share, share) : null),
+    a.copyNote ? h('p', { class: 'small muted', style: 'margin:8px 0 0' }, a.copyNote) : null,
+    a.copyFailed ? h('textarea', { class: 'manual', readonly: true, rows: '8', dir: 'rtl' }, text) : null,
+    a.shareNote ? h('p', { class: 'small muted', style: 'margin:8px 0 0' }, a.shareNote) : null,
+    h('p', { class: 'tiny faint', style: 'margin:8px 0 0' }, U().send_help));
+}
+
+function parentReset(onReset) {
+  const bar = h('div', null);
+  const track = h('div', { class: 'holdbar' }, bar);
+  let timer = null, t0 = 0;
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } bar.style.width = '0'; track.style.visibility = 'hidden'; };
+  const begin = e => {
+    e.preventDefault();
+    stop(); t0 = Date.now(); track.style.visibility = 'visible';
+    timer = setInterval(() => {
+      const p = Math.min(1, (Date.now() - t0) / 3000);
+      bar.style.width = (p * 100) + '%';
+      if (p >= 1) { stop(); onReset(); }
+    }, 50);
+  };
+  const b = h('button', { type: 'button', class: 'hold',
+    onpointerdown: begin, onpointerup: stop, onpointerleave: stop, onpointercancel: stop,
+    oncontextmenu: e => e.preventDefault() }, U().common.parent_reset);
+  return h('div', { class: 'center', style: 'margin-top:28px' }, b, track);
+}
+
+function finalResults(L, subj, rec) {
+  const total = rec.questions.length, score = finalScore(rec);
+  const percent = total ? Math.round((score / total) * 100) : 0;
+  const g = finalGrade(score, total);
+  const incomplete = rec.status === 'incomplete';
+  const c = U().common;
+  return h('div', null,
+    h('div', { class: 'center' },
+      h('div', { style: 'font-size:26px;font-weight:700;margin-bottom:8px' }, c.final_result_title),
+      incomplete ? h('p', { class: 'note warn', style: 'margin:0 0 12px' }, U().final_incomplete_banner) : null,
+      h('p', { style: 'font-size:30px;font-weight:700;margin:0 0 4px' }, `${arNum(score)} من ${arNum(total)}`),
+      h('p', { class: 'muted', style: 'font-size:20px;margin:0 0 12px' }, `النسبة: ${arNum(percent)}٪`),
+      stars(g.stars),
+      h('p', { style: 'font-size:20px;font-weight:700;margin:12px 0 4px' }, g.title),
+      h('p', { class: 'muted', style: 'font-size:16px;margin:0 0 8px' }, g.message),
+      h('p', { class: 'small faint', style: 'margin:0 0 16px' }, (incomplete ? 'وقت الإغلاق: ' : 'وقت الإتمام: ') + formatDubai(rec.finishedAt || rec.startedAt))),
+    shareBar(buildResultMessage(subj.label, L.label, rec)),
+    h('div', { style: 'font-size:18px;font-weight:700;margin-bottom:10px' }, c.question_detail_heading),
+    rec.questions.map((q, i) => {
+      const chosen = rec.chosen[i] === undefined ? null : rec.chosen[i];
+      const unanswered = chosen === null, missed = chosen !== q.answer;
+      let body;
+      if (q.display === 'blank' && q.example && q.target) body = exampleLine(q.example, q.target, 'example');
+      else if (q.display === 'blank') body = h('div', { class: 'p' }, h('span', { class: 'hl', style: 'font-size:22px' }, q.answer));
+      else body = h('div', { class: 'p' }, q.prompt);
+      return h('div', { class: 'qrow ' + (missed ? 'miss' : 'ok') },
+        h('div', { class: 'meta' }, `السؤال ${arNum(i + 1)} · ${q.kindLabel || 'سؤال'} · ${unanswered ? 'بلا إجابة' : missed ? 'خطأ' : 'صحيح'}`),
+        body,
+        h('div', { style: 'font-size:16px;margin-top:6px' }, 'إجابتها: ' + (unanswered ? 'لم تُجَب' : chosen)),
+        missed ? h('div', { class: 'right' }, 'الإجابة الصحيحة: ' + q.answer) : null);
+    }),
+    parentReset(() => { writeFinal(L.storage_key_final, null); resetActivity(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+}
+
+function finalPanel(L, subj) {
+  const key = L.storage_key_final;
+  const rec = readFinal(key);
+  const c = U().common;
+  if (rec && (rec.status === 'complete' || rec.status === 'incomplete')) return finalResults(L, subj, rec);
+
+  if (!rec) {
+    return h('div', { class: 'center' },
+      h('div', { style: 'font-size:24px;font-weight:700;margin-bottom:12px' }, L.activities.final.label || c.final_tab),
+      h('p', { class: 'muted', style: 'font-size:16px;line-height:26px;margin:0 0 16px' }, L.activities.final.intro),
+      h('p', { class: 'note warn', style: 'font-size:15px;margin:0 0 20px' }, U().final_leave_warning),
+      !st.persistOk ? h('p', { style: 'font-size:14px;color:var(--bad-ink);margin:0 0 16px' }, U().final_storage_fail) : null,
+      btn(c.start_final, () => {
+        const questions = FINAL_BUILDERS[templateOf(L)](L);
+        st.a.finalPicked = null;
+        writeFinal(key, { version: 1, status: 'in-progress', startedAt: new Date().toISOString(), finishedAt: null,
+          questions, chosen: questions.map(() => null) });
+        render(); scrollToPanel();
+      }, { primary: true }));
+  }
+
+  // in progress
+  const index = rec.chosen.filter(x => x !== null).length;
+  const q = rec.questions[index];
+  if (!q) { writeFinal(key, closeAttempt(rec, 'complete')); return h('p', { class: 'center muted' }, X().saving || '…'); }
+  const last = index >= rec.questions.length - 1;
+  const picked = st.a.finalPicked === undefined ? null : st.a.finalPicked;
+  const confirm = () => {
+    if (picked === null) return;
+    const chosen = rec.chosen.slice(); chosen[index] = picked;
+    const next = Object.assign({}, rec, { chosen });
+    st.a.finalPicked = null;
+    writeFinal(key, last ? closeAttempt(next, 'complete') : next);
+    render(); scrollToPanel();
+  };
+  let promptEl;
+  if (q.display === 'blank') {
+    promptEl = h('div', { class: 'center', style: 'margin:0 0 16px' },
+      q.subprompt && q.kind !== 'blank' ? h('div', { class: 'prompt-guide' }, q.subprompt) : null,
+      h('p', { class: 'prompt-sent', style: 'margin:0' }, q.blankBefore,
+        h('span', { class: 'blank' + (picked !== null && q.kind !== 'spelling' ? ' filled' : '') },
+          picked !== null && q.kind !== 'spelling' ? picked : '……'),
+        q.blankAfter));
+  } else {
+    promptEl = h('div', { class: 'center', style: 'margin:0 0 16px' },
+      q.subprompt ? h('div', { class: 'prompt-guide' }, q.subprompt) : null,
+      h('div', { class: q.kind === 'wordToMeaning' ? 'prompt-big' : 'prompt-mid' }, q.prompt));
+  }
+  return h('div', null,
+    h('div', { class: 'center muted', style: 'font-size:16px;margin-bottom:16px' },
+      `${fmt(c.question_n_of_m, { n: arNum(index + 1), m: arNum(rec.questions.length) })} · ${q.kindLabel || ''}`),
+    promptEl,
+    h('div', { class: 'col' }, q.options.map(opt => btn(opt, () => { st.a.finalPicked = opt; render(); }, { wide: true, selected: picked === opt }))),
+    h('div', { class: 'center mt16' }, btn(last ? c.finish_final : c.confirm_next, confirm, { primary: true, disabled: picked === null })));
+}
+
+/* =================================================================
+   PAGE
+   ================================================================= */
+function chooseSubject(id) {
+  st.subjectId = id; const s = subjectById(id);
+  st.lessonId = s.lessons[0].id; st.vocabTab = 'story'; st.lessonView = 'learn'; resetActivity(); render();
+}
+function chooseLesson(id) { st.lessonId = id; st.lessonView = 'learn'; st.vocabTab = 'story'; resetActivity(); render(); }
+
+function render() {
+  const app = document.getElementById('app');
+  const subj = currentSubject(), L = currentLesson(), tpl = templateOf(L);
+  const c = U().common;
+
+  const header = h('div', { dir: 'ltr', lang: 'en' },
+    h('h1', null, U().subject_hub.title),
+    h('p', { class: 'sub' }, U().subject_hub.subtitle),
+    h('div', { class: 'tabs mb20' }, subjects().map(s =>
+      h('button', { type: 'button', class: 'btn' + (s.id === subj.id ? ' btn-primary' : ''), dir: s.dir, lang: s.lang,
+        'aria-pressed': String(s.id === subj.id), onclick: () => chooseSubject(s.id) }, s.label))));
+
+  const body = h('div', { dir: subj.dir, lang: subj.lang });
+  if (subj.lessons.length > 1) body.append(h('div', { class: 'tabs mb20' },
+    subj.lessons.map(l => btn(l.label, () => chooseLesson(l.id), { selected: l.id === L.id }))));
+
+  const panel = h('div', { id: 'panel', style: 'scroll-margin-top:12px' });
+  if (tpl === 'vocab') {
+    const kc = knownCount(L), total = vWords(L).length;
+    const locked = isLocked(L.storage_key_final);
+    body.append(
+      L.subtitle ? h('p', { class: 'center muted', style: 'font-size:16px;margin:0 0 12px' }, L.subtitle) : '',
+      stars(knownStars(kc, total)),
+      h('p', { class: 'center muted', style: 'font-size:15px;margin:8px 0 16px' },
+        `كلمات أعرفها: ${arNum(kc)} من ${arNum(total)}` + (locked ? ` · ${c.final_complete_badge}` : '')),
+      h('div', { class: 'tabs mb24' }, U().vocab_tabs.map(t =>
+        btn(t.label, () => { st.vocabTab = t.id; resetActivity(); render(); }, { selected: st.vocabTab === t.id }))));
+    if (st.vocabTab === 'story') panel.append(storyPanel(L));
+    else if (st.vocabTab === 'cards') panel.append(cardsPanel(L));
+    else if (st.vocabTab === 'quiz') panel.append(playPanel(L, 'quiz'));
+    else if (st.vocabTab === 'blank') panel.append(playPanel(L, 'blank'));
+    else panel.append(finalPanel(L, subj));
+    body.append(panel, h('p', { class: 'footer' }, U().vocab_footer));
+  } else if (tpl === 'hamza' || tpl === 'khabar') {
+    body.append(h('div', { class: 'tabs mb24' }, U().lesson_subtabs.map(t =>
+      btn(t.label, () => { st.lessonView = t.id; resetActivity(); render(); }, { selected: st.lessonView === t.id }))));
+    if (st.lessonView === 'learn' && isLocked(L.storage_key_final))
+      body.append(h('p', { class: 'center muted', style: 'font-size:15px;margin:0 0 12px' }, c.final_complete_badge));
+    if (st.lessonView === 'learn') panel.append(tpl === 'hamza' ? hamzaLesson(L) : khabarLesson(L));
+    else panel.append(finalPanel(L, subj));
+    body.append(panel, h('p', { class: 'footer' }, U().lesson_footer));
+  } else {
+    body.append(h('p', { class: 'center muted' }, '…'));
+  }
+
+  body.append(h('details', { class: 'howto' },
+    h('summary', null, 'كيف أضيفها لشاشة الآيباد؟'),
+    h('ol', null,
+      h('li', null, 'افتح الرابط في متصفّح Safari.'),
+      h('li', null, 'اضغط زر المشاركة (المربّع مع السهم) ← «إضافة إلى الشاشة الرئيسية» ← سمّها Grade 5C ← إضافة.'),
+      h('li', null, 'بعد ذلك افتحها دائمًا من الأيقونة، لأن نتائج الاختبار المحفوظة فيها منفصلة عن Safari.'))));
+
+  // keep focus on the flip card for keyboard users
+  const hadFlipFocus = document.activeElement && document.activeElement.id === 'flipcard';
+  app.replaceChildren(header, body);
+  if (hadFlipFocus) { const f = document.getElementById('flipcard'); if (f) f.focus(); }
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  try {
+    const res = await fetch('content.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    C = await res.json();
+  } catch (e) {
+    document.getElementById('app').replaceChildren(h('p', { class: 'loading', dir: 'rtl' }, 'تعذّر تحميل الدروس. تأكّدي من الاتصال ثم أعيدي فتح الصفحة.'));
+    return;
+  }
+  st.persistOk = storageWorks();
+  for (const s of C.subjects) for (const L of s.lessons) if (L.storage_key_final) readFinal(L.storage_key_final);
+  window.addEventListener('pagehide', finalizeAllInProgress);
+  const s0 = subjects()[0];
+  st.subjectId = s0.id; st.lessonId = s0.lessons[0].id;
+  render();
+}
+boot();
+</script>
+</body>
+</html>
